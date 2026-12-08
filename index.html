@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高璐璐 · 产品经理 | AI Agent 与企业级 ToB</title>
+<meta name="description" content="高璐璐，5 年产品经理，聚焦 AI Agent 平台与企业级 ToB 智能体，把一线真实声音变成可追溯、可行动的经营决策。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9;
+  --surface:#FFFFFF;
+  --surface-2:#EEF1F4;
+  --ink:#16181D;
+  --body:#4D545C;
+  --muted:#868D96;
+  --line:#E3E6EB;
+  --accent:#2FA98C;
+  --c1:#E0534A;   /* 珊瑚红 */
+  --c2:#DE8A2C;   /* 琥珀橙 */
+  --c3:#C9A02B;   /* 芥末金 */
+  --c4:#2FA98C;   /* 青绿 · 主色 */
+  --c5:#3B7DD8;   /* 湖蓝 */
+  --c6:#B5569E;   /* 玫紫 */
+  --font-display:'Space Grotesk','Noto Sans SC',sans-serif;
+  --font-text:'Inter','Noto Sans SC',system-ui,sans-serif;
+  --margin:clamp(20px,4vw,64px);
+  --step-xl:clamp(60px,10vw,148px);
+  --step-lg:clamp(32px,4.4vw,60px);
+  --step-md:clamp(21px,2.3vw,30px);
+  --step-body:clamp(15px,1.1vw,17px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:var(--step-body);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 var(--margin)}
+
+/* ===== 彩虹分段色带（纯色拼接，非渐变） ===== */
+.rainbow{display:flex;height:5px;width:100%}
+.rainbow i{flex:1;display:block}
+.rainbow i:nth-child(1){background:var(--c1)}
+.rainbow i:nth-child(2){background:var(--c2)}
+.rainbow i:nth-child(3){background:var(--c3)}
+.rainbow i:nth-child(4){background:var(--c4)}
+.rainbow i:nth-child(5){background:var(--c5)}
+.rainbow i:nth-child(6){background:var(--c6)}
+
+/* ===== 自定义光标：指针箭头（替代系统箭头） ===== */
+.cursor-arrow{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;width:22px;height:22px;opacity:0;transition:opacity .3s,color .5s;will-change:transform}
+.cursor-arrow svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.cursor-ready .cursor-arrow{opacity:1}
+.cursor-hover .cursor-arrow svg{transform:scale(1.2) rotate(-7deg)}
+@media (hover:hover) and (pointer:fine){ body.cursor-active,body.cursor-active *{cursor:none!important} }
+#trailCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@media (hover:none),(pointer:coarse),(max-width:900px){
+  .cursor-arrow,#trailCanvas{display:none}
+}
+
+/* ===== 顶部导航 ===== */
+.topbar{position:fixed;top:4px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--margin);background:transparent;transition:background .35s,border-color .35s;border:0;border-bottom:2px solid transparent}
+.brand{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.brand .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:middle}
+.navlinks{display:flex;gap:24px}
+.navlinks a{position:relative;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--body);opacity:.85;transition:opacity .25s,color .25s;white-space:nowrap}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:-7px;width:100%;height:0;border-bottom:2px solid var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.navlinks a:hover{opacity:1;color:var(--ink)}
+.navlinks a:hover::after{transform:scaleX(1);transform-origin:left}
+body.scrolled .topbar{background:rgba(246,247,249,.9);border-bottom-color:var(--line)}
+
+/* ===== 通用区块 ===== */
+section{padding:104px 0;position:relative;scroll-margin-top:72px}
+header.home{scroll-margin-top:72px}
+.secmark{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.secmark .bar{width:22px;height:5px;border-radius:3px;background:var(--seg,var(--accent));display:inline-block}
+.sec-head{font-family:var(--font-display);font-size:var(--step-lg);line-height:1.06;letter-spacing:-.01em;margin-bottom:20px;max-width:20ch}
+.sec-intro{font-size:clamp(16px,1.4vw,19px);color:var(--body);max-width:62ch;line-height:1.75}
+.sec-intro b{color:var(--ink);font-weight:700}
+
+/* ===== PAGE 1：个人名片 ===== */
+.home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:150px 0 70px}
+.home .hi{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--body);margin-bottom:30px}
+.home .hi .pulse{width:9px;height:9px;border-radius:50%;background:var(--c4);position:relative}
+.home .hi .pulse::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--c4);opacity:.5;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.home h1{font-family:var(--font-display);font-size:var(--step-xl);line-height:.92;letter-spacing:-.02em;text-transform:none;font-weight:700}
+.home h1 .cn{display:block}
+.home h1 .en{display:block;font-size:.34em;letter-spacing:.14em;color:var(--muted);font-weight:500;margin-top:22px;text-transform:uppercase}
+.home h1 .hl{color:var(--accent)}
+.home .tagline{margin-top:36px;max-width:660px;font-size:clamp(18px,1.8vw,24px);line-height:1.6;color:var(--body)}
+.home .tagline b{color:var(--ink);font-weight:700}
+
+.card-row{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:64px}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:30px 32px;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-4px)}
+.card-title{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;display:flex;align-items:center;gap:9px}
+.card-title .cdot{width:9px;height:9px;border-radius:50%;flex:none}
+.fact{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:2px solid var(--surface-2);align-items:baseline}
+.fact:last-child{border-bottom:0}
+.fact .k{font-size:13px;color:var(--muted);letter-spacing:.02em;flex:none}
+.fact .v{font-size:15px;color:var(--ink);font-weight:600;text-align:right}
+.contact-lines{display:flex;flex-direction:column;gap:14px}
+.contact-lines .cl{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--ink);font-weight:600;transition:color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.contact-lines .cl:hover{transform:translateX(6px)}
+.contact-lines .cl .ic{width:34px;height:34px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.contact-lines .cl .ic svg{width:18px;height:18px}
+.contact-lines .cl .ic.mail{background:var(--c4)}
+.contact-lines .cl .ic.tel{background:var(--c5)}
+.contact-lines .cl .ic.loc{background:var(--c2)}
+.contact-lines .cl small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+
+.overview-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.stat{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:26px 24px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.stat:hover{transform:translateY(-6px)}
+.stat .num{font-family:var(--font-display);font-size:clamp(38px,4.6vw,62px);line-height:1;font-weight:700}
+.stat .num .suf{font-size:.5em;margin-left:2px}
+.stat .lab{font-size:13px;color:var(--body);margin-top:12px;line-height:1.5}
+.stat:nth-child(1) .num{color:var(--c1)}
+.stat:nth-child(2) .num{color:var(--c3)}
+.stat:nth-child(3) .num{color:var(--c4)}
+.stat:nth-child(4) .num{color:var(--c5)}
+.stat:nth-child(1):hover{border-color:var(--c1)}
+.stat:nth-child(2):hover{border-color:var(--c3)}
+.stat:nth-child(3):hover{border-color:var(--c4)}
+.stat:nth-child(4):hover{border-color:var(--c5)}
+
+.scroll-hint{display:flex;align-items:center;gap:12px;margin-top:56px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.scroll-hint .arrow{color:var(--accent);animation:bob 1.8s infinite;display:inline-block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.home h1,.home .hi,.home .tagline{opacity:0;animation:riseIn .8s forwards}
+.home .hi{animation-delay:.05s}
+.home h1{animation-delay:.15s}
+.home .tagline{animation-delay:.32s}
+
+/* ===== PAGE 2：时间线 + 能力概览 ===== */
+.timeline{position:relative;margin-top:56px;padding-left:6px}
+.tl-line{position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;display:grid;grid-template-columns:120px 1fr auto;gap:26px;align-items:center;padding:22px 22px 22px 46px;border:1px solid transparent;border-radius:12px;transition:border-color .3s,background .3s,transform .3s}
+.tl-item:hover{background:var(--surface);transform:translateX(4px)}
+.tl-node{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;border:3px solid var(--bg);transition:transform .3s}
+.tl-item:hover .tl-node{transform:translateY(-50%) scale(1.35)}
+.tl-item:hover{border-color:var(--nc)}
+.tl-yr{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tl-role{font-size:clamp(17px,1.6vw,21px);font-weight:700;color:var(--ink)}
+.tl-role small{display:block;font-size:13px;color:var(--body);font-weight:400;margin-top:3px}
+.tl-node.n1{background:var(--c4)}
+.tl-node.n2{background:var(--c5)}
+.tl-node.n3{background:var(--c2)}
+.tl-node.n4{background:var(--c6)}
+.tl-item:nth-child(2){--nc:var(--c4)}
+.tl-item:nth-child(3){--nc:var(--c5)}
+.tl-item:nth-child(4){--nc:var(--c2)}
+.tl-item:nth-child(5){--nc:var(--c6)}
+.tl-badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--nc);border:1px solid var(--line);border-radius:20px;padding:5px 12px;white-space:nowrap}
+.tl-item:nth-child(2) .tl-badge{color:var(--c4)}
+
+.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:48px}
+.cap-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.cap{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;border:1px solid var(--line);background:var(--surface);border-radius:12px;transition:transform .3s,border-color .3s}
+.cap:hover{transform:translateY(-3px)}
+.cap .cdot{width:12px;height:12px;border-radius:50%;flex:none;margin-top:6px}
+.cap h4{font-size:16px;font-weight:700;color:var(--ink)}
+.cap p{font-size:13px;color:var(--body);margin-top:3px}
+.cap:nth-child(1) .cdot{background:var(--c1)}
+.cap:nth-child(2) .cdot{background:var(--c2)}
+.cap:nth-child(3) .cdot{background:var(--c4)}
+.cap:nth-child(4) .cdot{background:var(--c5)}
+.cap:nth-child(5) .cdot{background:var(--c6)}
+.cap:nth-child(6) .cdot{background:var(--c3)}
+.cap:nth-child(1):hover{border-color:var(--c1)}
+.cap:nth-child(2):hover{border-color:var(--c2)}
+.cap:nth-child(3):hover{border-color:var(--c4)}
+.cap:nth-child(4):hover{border-color:var(--c5)}
+.cap:nth-child(5):hover{border-color:var(--c6)}
+.cap:nth-child(6):hover{border-color:var(--c3)}
+
+/* 方法论六步闭环流程 */
+.flow{display:flex;align-items:stretch;gap:8px;margin-top:20px}
+.fstep{flex:1;border:1px solid var(--line);border-top:3px solid var(--fc,var(--ink));background:var(--surface);border-radius:12px;padding:16px 14px;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1);position:relative}
+.fstep:hover{transform:translateY(-4px);border-color:var(--fc)}
+.fstep .fno{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--fc);letter-spacing:.06em}
+.fstep h4{font-size:15px;font-weight:700;color:var(--ink);margin-top:4px}
+.fstep p{font-size:12.5px;color:var(--body);margin-top:5px;line-height:1.55}
+.farrow{align-self:center;flex:none;color:var(--muted);font-size:17px;transform:translateY(-2px)}
+.flow-loop{margin-top:14px;display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:10px;padding:12px 18px;font-size:13.5px;color:var(--body)} /* taste-skill-ignore */
+.flow-loop .lp{font-size:16px;color:var(--c4);font-weight:700}
+.flow-loop b{color:var(--ink)}
+
+/* ===== 工作详述段 ===== */
+.job-section{--seg:var(--accent);--seg-soft:rgba(47,169,140,.09)}
+.seg-green{--seg:var(--c4);--seg-soft:rgba(47,169,140,.09)}
+.seg-blue{--seg:var(--c5);--seg-soft:rgba(59,125,216,.09)}
+.seg-amber{--seg:var(--c2);--seg-soft:rgba(222,138,44,.10)}
+.seg-violet{--seg:var(--c6);--seg-soft:rgba(181,86,158,.09)}
+.job-section{border-top:2px solid var(--line)}
+.job-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:14px}
+.job-head .left{max-width:760px}
+.job-chip{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--seg);border-radius:20px;padding:6px 15px;margin-bottom:22px}
+.job-chip .cdot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
+.job-title{font-family:var(--font-display);font-size:clamp(30px,4vw,54px);line-height:1.04;letter-spacing:-.01em;font-weight:700}
+.job-title .co{color:var(--seg)}
+.job-role{font-size:clamp(16px,1.5vw,20px);color:var(--body);margin-top:14px;font-weight:500}
+.job-role b{color:var(--ink);font-weight:700}
+.job-period{font-family:var(--font-display);font-size:clamp(20px,2.4vw,30px);font-weight:600;color:var(--ink);text-align:right;line-height:1.2}
+.job-period small{display:block;font-family:var(--font-text);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.job-lead{margin-top:34px;font-size:clamp(17px,1.5vw,21px);line-height:1.65;color:var(--body);max-width:70ch}
+.job-lead b{color:var(--ink);font-weight:700}
+
+.block-label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:56px 0 22px;display:flex;align-items:center;gap:12px}
+.block-label .cdot{width:9px;height:9px;border-radius:50%;background:var(--seg)}
+
+.duty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.duty{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 26px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.duty:hover{transform:translateY(-5px);border-color:var(--seg)}
+.duty .no{display:inline-block;font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--seg);border-bottom:3px solid var(--seg);padding-bottom:4px}
+.duty h4{font-size:18px;font-weight:700;color:var(--ink);margin:18px 0 10px}
+.duty p{font-size:14px;color:var(--body);line-height:1.75}
+.duty p b{color:var(--ink);font-weight:700}
+
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj{border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.proj:hover{transform:translateY(-5px);border-color:var(--seg)}
+.proj .p-img{aspect-ratio:16/9;overflow:hidden;background:var(--surface-2);position:relative}
+.proj .p-img img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .p-img img{transform:scale(1.06)}
+.proj .p-img .arw{position:absolute;right:16px;bottom:16px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;background:var(--seg);border-radius:50%;opacity:0;transform:translateY(12px) scale(.8);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .p-img .arw{opacity:1;transform:none}
+.proj .p-body{padding:24px 26px 28px}
+.proj .p-tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--seg)}
+.proj h3{font-size:clamp(18px,1.6vw,22px);font-weight:700;letter-spacing:-.01em;margin:10px 0}
+.proj p{font-size:14px;color:var(--body);line-height:1.65}
+.proj ul{margin-top:14px;padding-left:0;list-style:none}
+.proj ul li{font-size:13px;color:var(--body);padding:5px 0 5px 20px;position:relative}
+.proj ul li::before{content:'→';position:absolute;left:0;color:var(--seg);font-weight:700}
+
+.work-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.work-gallery figure{border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.work-gallery figure:hover{transform:translateY(-4px);border-color:var(--seg)}
+.work-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.work-gallery figure:hover img{transform:scale(1.03)}
+.work-gallery figcaption{padding:16px 20px;font-size:13px;color:var(--body);line-height:1.65}
+.work-gallery figcaption b{display:block;color:var(--ink);font-size:15px;font-weight:700;margin-bottom:4px}
+
+/* 评估体系卡 */
+.eval-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;margin-bottom:16px;overflow:hidden;transition:border-color .3s,transform .3s}
+.eval-card:hover{border-color:var(--seg);transform:translateY(-2px)}
+.eval-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:24px 26px;flex-wrap:wrap}
+.eval-top .tag-n{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--seg)}
+.eval-top h3{font-size:clamp(18px,1.9vw,24px);font-weight:700;color:var(--ink);margin:8px 0 6px}
+.eval-top .role{font-size:13px;color:var(--muted)}
+.eval-badges{display:flex;gap:8px;flex-wrap:wrap}
+.eval-badges span{font-size:12px;color:var(--body);background:var(--seg-soft);border-radius:20px;padding:5px 12px;font-weight:600}
+.eval-body{padding:0 26px 26px}
+.eval-body>p{font-size:14px;color:var(--body);line-height:1.8;margin-bottom:20px}
+.eval-body>p b{color:var(--ink);font-weight:700}
+.metric-row{display:flex;align-items:center;gap:14px;margin:10px 0;font-size:13px;color:var(--body)}
+.metric-row .m-name{width:150px;flex:none;color:var(--ink);font-weight:600}
+.metric-row .m-track{flex:1;height:8px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.metric-row .m-fill{display:block;width:100%;height:100%;background:var(--seg);border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.metric-row.in .m-fill{transform:scaleX(var(--w,.8))}
+.metric-row .m-val{width:46px;flex:none;text-align:right;font-variant-numeric:tabular-nums;color:var(--seg);font-weight:700}
+details.evidence{margin-top:20px}
+details.evidence summary{cursor:pointer;font-size:13px;color:var(--seg);font-weight:700;list-style:none;display:flex;align-items:center;gap:9px}
+details.evidence summary::-webkit-details-marker{display:none}
+details.evidence summary::before{content:'+';font-size:17px;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--seg-soft);transition:transform .2s}
+details.evidence[open] summary::before{transform:rotate(45deg)}
+details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);line-height:1.85}
+.ev-inner ul{padding-left:18px;margin:8px 0}
+.ev-inner li{margin:6px 0}
+.ev-inner b{color:var(--ink)}
+
+/* 精简工作段（讯飞 / 银联信） */
+.plain-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-top:8px}
+.plain-block{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:28px 30px;transition:border-color .3s,transform .3s}
+.plain-block:hover{border-color:var(--seg);transform:translateY(-3px)}
+.plain-block h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.plain-block h4 .cdot{width:9px;height:9px;border-radius:50%;background:var(--seg)}
+.plain-block p{font-size:14px;color:var(--body);line-height:1.8}
+.plain-block p b{color:var(--ink);font-weight:700}
+.plain-block ul{margin-top:6px;padding-left:0;list-style:none}
+.plain-block ul li{font-size:14px;color:var(--body);padding:7px 0 7px 20px;position:relative;line-height:1.65}
+.plain-block ul li::before{content:'→';position:absolute;left:0;color:var(--seg);font-weight:700}
+.plain-block .pic{margin-top:6px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.plain-block .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.tag-cloud .t{font-size:13px;font-weight:600;color:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 15px;transition:transform .25s,border-color .25s,color .25s}
+.tag-cloud .t:hover{transform:translateY(-3px)}
+.tag-cloud .t:nth-child(6n+1):hover{border-color:var(--c1);color:var(--c1)}
+.tag-cloud .t:nth-child(6n+2):hover{border-color:var(--c2);color:var(--c2)}
+.tag-cloud .t:nth-child(6n+3):hover{border-color:var(--c3);color:var(--c3)}
+.tag-cloud .t:nth-child(6n+4):hover{border-color:var(--c4);color:var(--c4)}
+.tag-cloud .t:nth-child(6n+5):hover{border-color:var(--c5);color:var(--c5)}
+.tag-cloud .t:nth-child(6n+6):hover{border-color:var(--c6);color:var(--c6)}
+
+/* ===== ABOUT ===== */
+
+/* ===== CONTACT ===== */
+.contact{padding:120px 0 90px}
+.contact .contact-card{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:56px clamp(28px,2.6vw,36px);position:relative;overflow:hidden}
+.contact .lead{font-size:clamp(20px,2vw,28px);font-weight:600;color:var(--body);max-width:26ch;margin-bottom:28px}
+.contact .lead b{color:var(--ink);font-weight:700}
+.contact .mail{font-family:var(--font-display);font-size:clamp(30px,6.4vw,96px);line-height:1;letter-spacing:-.02em;font-weight:700;word-break:break-word;color:var(--ink);transition:color .3s,letter-spacing .5s cubic-bezier(.2,.8,.2,1)}
+.contact .mail:hover{color:var(--accent);letter-spacing:0}
+.contact .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:2px solid var(--line);font-size:14px;color:var(--body)}
+.contact .foot a{font-weight:600;color:var(--ink);padding:4px 10px;border-radius:8px;background:var(--surface-2);transition:background .25s,color .25s}
+.contact .foot a:hover{background:var(--accent);color:#fff}
+.foot-rainbow{margin-top:40px;border-radius:4px;overflow:hidden}
+
+/* ===== 光效系统：Spotlight 追光 / Border Beam 流光边框 / Shimmer 扫光 / 联动错峰 ===== */
+.spot{position:relative}
+.spot::before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .45s;background:radial-gradient(560px circle at var(--mx,50%) var(--my,50%),var(--spot,rgba(59,125,216,.13)),transparent 42%);pointer-events:none} /* taste-skill-ignore */
+.spot:hover::before{opacity:1}
+.seg-green .spot{--spot:rgba(47,169,140,.15)}
+.seg-blue .spot{--spot:rgba(59,125,216,.15)}
+.seg-amber .spot{--spot:rgba(222,138,44,.16)}
+
+@property --beam{syntax:'<angle>';initial-value:0deg;inherits:false}
+.beam{position:relative}
+.beam::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.6px;background:conic-gradient(from var(--beam),transparent 0deg 288deg,var(--c1) 312deg,var(--c2) 330deg,var(--c4) 348deg,var(--c5) 366deg,var(--c6) 384deg,transparent 408deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:beamSpin 4.8s linear infinite;pointer-events:none} /* taste-skill-ignore */
+@keyframes beamSpin{to{--beam:360deg}}
+
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:'';position:absolute;top:-60%;bottom:-60%;left:-90%;width:55%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sweep 3.8s ease-in-out infinite;pointer-events:none} /* taste-skill-ignore */
+@keyframes sweep{0%,55%{left:-90%}100%{left:150%}}
+
+.duty,.proj,.cap,.stat,.tl-item,.cl{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,opacity .35s}
+.tl-item{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,opacity .35s,background .3s}
+.cl{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,color .25s}
+.duty-grid:has(.duty:hover) .duty:not(:hover){opacity:.42;transform:scale(.985)}
+.proj-grid:has(.proj:hover) .proj:not(:hover){opacity:.42}
+.cap-grid:has(.cap:hover) .cap:not(:hover){opacity:.45}
+.overview-stats:has(.stat:hover) .stat:not(:hover){opacity:.4}
+.contact-lines:hover .cl:not(:hover){opacity:.35}
+.contact-lines:hover .cl:nth-child(2){transition-delay:.04s}
+.contact-lines:hover .cl:nth-child(3){transition-delay:.08s}
+.magnet{will-change:transform}
+
+/* ===== 章节感知：进度条 / scrollspy / 侧边圆点 / 幽灵编号 ===== */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;transform:scaleX(0);transform-origin:left;will-change:transform}
+.scroll-progress .rainbow{height:4px}
+.navlinks a.active{opacity:1;color:var(--ink)}
+.navlinks a.active::after{transform:scaleX(1);transform-origin:left}
+.dots{position:fixed;right:clamp(10px,1.8vw,26px);top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:13px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.dots .d-label{font-size:12px;font-weight:600;color:var(--ink);opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 13px;white-space:nowrap}
+.dots a:hover .d-label,.dots a.active .d-label{opacity:1;transform:none}
+.dots .d-dot{width:10px;height:10px;border-radius:50%;background:var(--dc,var(--line));opacity:.35;transition:transform .3s,opacity .3s;flex:none}
+.dots a:hover .d-dot{opacity:.75}
+.dots a.active .d-dot{transform:scale(1.55);opacity:1}
+.reveal{position:relative}
+.sec-no{position:absolute;top:56px;right:0;font-family:var(--font-display);font-weight:700;font-size:clamp(70px,8.6vw,124px);line-height:1;letter-spacing:0;color:var(--surface-2);-webkit-text-stroke:2px var(--seg,var(--line));-webkit-text-fill-color:transparent;opacity:.55;pointer-events:none;user-select:none}
+#timeline,#contact{border-top:2px solid var(--line)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== responsive ===== */
+@media(max-width:900px){
+  .card-row{grid-template-columns:1fr}
+  .dots{display:none}
+  .sec-no{display:none}
+  .overview-stats{grid-template-columns:repeat(2,1fr)}
+  .cap-grid,.cap-grid.cols3{grid-template-columns:1fr}
+  .flow{flex-direction:column;gap:0}
+  .fstep{display:flex;align-items:flex-start;gap:14px;border-left:3px solid var(--fc,var(--ink));border-radius:10px}
+  .fstep .fno{margin-top:2px}
+  .fstep h4{margin-top:0}
+  .farrow{transform:rotate(90deg);align-self:center;padding:2px 0}
+  .duty-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .work-gallery{grid-template-columns:1fr}
+  .plain-grid{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:96px 1fr;gap:14px;padding:18px 14px 18px 42px}
+  .tl-badge{display:none}
+  .metric-row .m-name{width:118px;font-size:12px}
+  .job-period{text-align:left}
+  section{padding:80px 0}
+}
+@media(max-width:560px){
+  .brand-en{display:none}
+  .navlinks{gap:12px}
+  .navlinks a{font-size:11px;letter-spacing:.02em}
+  .overview-stats{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 18px}
+  .contact .mail{font-size:clamp(26px,8vw,44px)}
+  .sec-head{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .home h1,.home .hi,.home .tagline{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="cursor-arrow" id="cursorArrow" aria-hidden="true"><svg viewBox="0 0 18 21" fill="none"><path d="M0 0 L17 11 L8.6 12.1 L4.2 20.4 Z" style="fill:var(--ink)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<canvas id="trailCanvas" aria-hidden="true"></canvas>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><div class="rainbow"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<nav class="dots" aria-label="章节导航">
+  <a href="#home" style="--dc:var(--ink)"><span class="d-label">首页 · 个人名片</span><span class="d-dot"></span></a>
+  <a href="#timeline" style="--dc:var(--c3)"><span class="d-label">概览 · 时间线 · 方法论 · 自评</span><span class="d-dot"></span></a>
+  <a href="#job-bairong" style="--dc:var(--c4)"><span class="d-label">经历 · 百融云创</span><span class="d-dot"></span></a>
+  <a href="#job-iflytek" style="--dc:var(--c5)"><span class="d-label">经历 · 科大讯飞</span><span class="d-dot"></span></a>
+  <a href="#job-yinlianxin" style="--dc:var(--c2)"><span class="d-label">经历 · 北京银联信</span><span class="d-dot"></span></a>
+  <a href="#contact" style="--dc:var(--c1)"><span class="d-label">联系 · Get in touch</span><span class="d-dot"></span></a>
+</nav>
+<nav class="topbar">
+  <div class="brand"><span class="dot"></span>高璐璐<span class="brand-en"> / LULU GAO</span></div>
+  <div class="navlinks">
+    <a href="#home">首页</a>
+    <a href="#timeline">概览</a>
+    <a href="#job-bairong">工作经历</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ PAGE 1：个人名片 + 联系方式 + 工作概览 ============ -->
+  <header class="home" id="home">
+    <div class="hi"><span class="pulse"></span> 你好，我是产品经理，专注 AI Agent 与企业级 ToB</div>
+    <h1><span class="cn">高璐璐<span class="hl">.</span></span><span class="en">Lulu Gao · Product Manager</span></h1>
+    <p class="tagline">5 年产品经验，专注把 <b>AI Agent 平台</b> 与企业级 ToB 智能体，从想法做成可交付、可规模化的产品——让一线真实声音，变成可追溯、可行动的经营决策。</p>
+
+    <div class="card-row">
+      <div class="card spot">
+        <div class="card-title"><span class="cdot" style="background:var(--c4)"></span>个人信息 · Profile</div>
+        <div class="fact"><span class="k">职位</span><span class="v">产品经理 / AI Agent 方向</span></div>
+        <div class="fact"><span class="k">坐标</span><span class="v">北京 · 随时到岗</span></div>
+        <div class="fact"><span class="k">经验</span><span class="v">5 年 · 企业服务 & AI</span></div>
+        <div class="fact"><span class="k">学历</span><span class="v">重庆理工大学 · 金融数学本科</span></div>
+        <div class="fact"><span class="k">成绩</span><span class="v">GPA 4.11 / 5.00 · 专业前 5%</span></div>
+      </div>
+      <div class="card spot">
+        <div class="card-title"><span class="cdot" style="background:var(--c5)"></span>联系方式 · Contact</div>
+        <div class="contact-lines">
+          <a class="cl" href="mailto:759644551@qq.com"><span class="ic mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>759644551@qq.com<small>邮箱 · 首选</small></span></a>
+          <a class="cl" href="tel:18323533148"><span class="ic tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span><span>18323533148<small>手机</small></span></a>
+          <div class="cl"><span class="ic loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>北京<small>所在地 · 可随时到岗</small></span></div>
+        </div>
+        <div class="tag-cloud" style="margin-top:24px">
+          <span class="t">AI Agent</span><span class="t">Multi-Agent</span><span class="t">企业级 ToB</span>
+          <span class="t">Vibe Coding</span><span class="t">售前支持</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label" style="--seg:var(--c3)"><span class="cdot" style="background:var(--c3)"></span>工作概览 · At a glance</div>
+    <div class="overview-stats">
+      <div class="stat spot magnet"><div class="num" data-count="500" data-suf="+">0</div><div class="lab">Skill / MCP 工具生态</div></div>
+      <div class="stat spot magnet"><div class="num" data-count="10" data-suf="+">0</div><div class="lab">垂直场景 Agent 交付</div></div>
+      <div class="stat spot magnet"><div class="num" data-count="80" data-suf="%">0</div><div class="lab">销售信息获取效率提升</div></div>
+      <div class="stat spot magnet"><div class="num" data-count="100" data-suf="+">0</div><div class="lab">覆盖国家与地区</div></div>
+    </div>
+
+    <div class="scroll-hint"><span class="arrow">↓</span> 向下查看时间线 · 方法论闭环 · 经历详情</div>
+  </header>
+
+  <!-- ============ PAGE 2：工作时间线 + 能力概览 ============ -->
+  <section id="timeline">
+    <div class="reveal">
+      <div class="sec-no" style="--seg:var(--c3)" aria-hidden="true">02&nbsp;/</div>
+      <div class="secmark"><span class="bar"></span>02 — Career Timeline & Capability</div>
+      <h2 class="sec-head">一路把复杂问题，做成产品。</h2>
+      <p class="sec-intro">从财务系统到智能体平台，5 年里我始终在做同一件事：<b>把模糊的业务诉求，拆成清晰、可交付、可验证的产品</b>。下面是我的工作时间线与能力概览，之后按时间倒序展开每一段。</p>
+
+      <div class="timeline">
+        <div class="tl-line"></div>
+        <div class="tl-item beam"><span class="tl-node n1"></span><div class="tl-yr">2025.10 — 至今</div><div class="tl-role">百融云创 · 百智 & WiseNote<small>AI 产品经理 · Agent 平台 / 大模型应用 / 百销企业级</small></div><span class="tl-badge">现任 · NOW</span></div>
+        <div class="tl-item"><span class="tl-node n2"></span><div class="tl-yr">2025.02 — 2025.10</div><div class="tl-role">科大讯飞 · 人工智能模型平台<small>AI 产品经理 · 智能体平台运营与生态建设</small></div><span class="tl-badge">智能体生态</span></div>
+        <div class="tl-item"><span class="tl-node n3"></span><div class="tl-yr">2021.10 — 2024.10</div><div class="tl-role">北京银联信 · 财务与数据系统<small>产品经理 · 财务系统 0-1 搭建与迭代</small></div><span class="tl-badge">0-1 搭建</span></div>
+        <div class="tl-item"><span class="tl-node n4"></span><div class="tl-yr">2017.09 — 2021.06</div><div class="tl-role">重庆理工大学<small>金融数学本科 · GPA 4.11/5 · 国家奖学金</small></div><span class="tl-badge">教育</span></div>
+      </div>
+
+      <div class="block-label"><span class="cdot"></span>方法论 · 从洞察到交付的六步闭环</div>
+      <div class="flow">
+        <div class="fstep spot" style="--fc:var(--c1)"><span class="fno">1 · Insight</span><h4>需求洞察</h4><p>市场 / 竞品 / 用户研究，把竞品洞察变成产品路线图</p></div>
+        <span class="farrow" aria-hidden="true">→</span>
+        <div class="fstep spot" style="--fc:var(--c2)"><span class="fno">2 · Plan</span><h4>产品规划</h4><p>PRD / 高保真原型 / 路线图 / 需求拆解与边界定义</p></div>
+        <span class="farrow" aria-hidden="true">→</span>
+        <div class="fstep spot" style="--fc:var(--c5)"><span class="fno">3 · Design</span><h4>Agent 设计</h4><p>Multi-Agent / Workflow / RAG / MCP / Skill 生态</p></div>
+        <span class="farrow" aria-hidden="true">→</span>
+        <div class="fstep spot" style="--fc:var(--c4)"><span class="fno">4 · Deliver</span><h4>交付验证</h4><p>Vibe Coding / Demo / 售前支持 / 端到端闭环</p></div>
+        <span class="farrow" aria-hidden="true">→</span>
+        <div class="fstep spot" style="--fc:var(--c6)"><span class="fno">5 · Evaluate</span><h4>质量评估</h4><p>评测体系 / 受控实验 / 加权评分 / 迭代闭环</p></div>
+        <span class="farrow" aria-hidden="true">→</span>
+        <div class="fstep spot" style="--fc:var(--c3)"><span class="fno">6 · Measure</span><h4>数据驱动</h4><p>漏斗分析 / A·B 测试 / 量化指标沉淀</p></div>
+      </div>
+      <div class="flow-loop"><span class="lp">↺</span><span><b>闭环，不是单向流水线</b>——评估与数据回流，反哺下一轮洞察与规划，每一段经历都在这条环上迭代。</span></div>
+
+      <div class="block-label" style="margin-top:44px"><span class="cdot" style="background:var(--c6)"></span>自评 · Self Review</div>
+      <div class="cap-grid cols3" style="margin-top:20px">
+        <div class="cap spot"><span class="cdot" style="background:var(--c4)"></span><div><h4>完整闭环经验</h4><p>5 年覆盖市场洞察 → 产品规划 → 方案设计 → 研发上线 → 运营迭代全链路，聚焦 AI Agent、智能办公与企业服务</p></div></div>
+        <div class="cap spot"><span class="cdot" style="background:var(--c5)"></span><div><h4>AI 能力栈落地</h4><p>熟悉 Multi-Agent / Workflow / RAG / MCP / Agent Loop + Skill，能把大模型技术转化为可落地、可复用、可规模化的方案；具备 Python / SQL 与 Vibe Coding 能力，直接支撑 Demo 与售前交付</p></div></div>
+        <div class="cap spot"><span class="cdot" style="background:var(--c1)"></span><div><h4>跨团队推进</h4><p>目标导向，善于协调算法、研发、设计、销售与客户团队推进复杂项目；持续关注大模型发展，保持产品判断力与市场敏锐度</p></div></div>
+      </div>
+      <div class="tag-cloud" style="margin-top:18px">
+        <span class="t">AI Agent</span><span class="t">Multi-Agent</span><span class="t">RAG</span>
+        <span class="t">MCP</span><span class="t">Skill 生态</span><span class="t">企业级 ToB</span>
+        <span class="t">Python</span><span class="t">SQL</span><span class="t">Vibe Coding</span>
+        <span class="t">Axure</span><span class="t">数据分析</span><span class="t">售前支持</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 工作详述 · 倒序 1：百融云创（青绿） ============ -->
+  <section id="job-bairong" class="job-section seg-green">
+    <div class="reveal">
+      <div class="sec-no" aria-hidden="true">03&nbsp;/</div>
+      <div class="job-head">
+        <div class="left">
+          <div class="job-chip shimmer"><span class="cdot"></span>现任 · 2025.10 — 至今</div>
+          <h2 class="job-title">百融云创 · <span class="co">百智 &amp; WiseNote</span></h2>
+          <div class="job-role"><b>AI 产品经理</b> · Agent 平台 / 大模型应用 / 百销企业级</div>
+        </div>
+        <div class="job-period">2025.10 — 至今<small>Current</small></div>
+      </div>
+      <p class="job-lead">负责的不只是功能交付，而是围绕企业级 Agent 平台，打通「<b>需求洞察 → 能力建设 → 质量评估</b>」的完整链路——<b>把 AI 能力，从「能用」做到可评测 · 可治理 · 可规模化</b>，让智能体在真实业务里可靠、可控、可追溯。</p>
+
+      <div class="block-label"><span class="cdot"></span>三条主线 · 我的核心职责</div>
+      <div class="duty-grid">
+        <div class="duty spot"><span class="no">Insight</span><h4>需求洞察与技术选型</h4><p>横向调研 <b>YouMind / SkyWork / Coze / Kimi / Cursor</b> 的 Skills 体系，6 维度对比，结合百智定位输出 <b>P0/P1/P2 落地优先级</b>，把竞品洞察变成产品路线图。</p></div>
+        <div class="duty spot"><span class="no">Build</span><h4>平台能力建设</h4><p>主导 <b>Bot 接入 × Agent 绑定 × 权限配置 × 任务回传</b> 全链路；设计身份映射、权限前置校验、上下文隔离、审计留痕等<b>企业级治理能力</b>。</p></div>
+        <div class="duty spot"><span class="no">Evaluate</span><h4>评估体系产品化</h4><p>把「质量好不好」从主观判断变成<b>可量化的评测系统</b>：RACE + FACT 双框架、6 维加权评分、多模型对照，让每次迭代都有尺子。</p></div>
+      </div>
+
+      <div class="block-label"><span class="cdot"></span>重点项目 · Products</div>
+      <div class="proj-grid">
+        <article class="proj">
+          <div class="p-img"><img src="assets/ws-mindmap.jpg" alt="AI 工作台" loading="lazy"><span class="arw">↗</span></div>
+          <div class="p-body"><div class="p-tag">企业级 Agent 平台</div><h3>三端一体产品线</h3>
+            <p>规划「硬件录音卡 → App AI 交互 → PC Agent 执行」全链路，打通采集—理解—问答—执行—交付闭环。</p>
+            <ul><li>WiseNote 录音卡：3mm 超薄 / 30g / 声纹识别</li><li>AI 工作台：知识检索 · 多 Agent 协作 · 成果生产</li><li>CAPTURE → CONNECT → REASON → CREATE</li></ul>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="p-img"><img src="assets/sales-meeting.webp" alt="销售洞察" loading="lazy"><span class="arw">↗</span></div>
+          <div class="p-body"><div class="p-tag">B2B 销售管理</div><h3>销售洞察 Agent</h3>
+            <p>从会议内容全局分析客户，识别需求、商机、竞争态势与下一步策略，让销售过程可视化。</p>
+            <ul><li>制造业案例：150 销售 / 月 6000–8000 场会议</li><li>信息获取效率 +80%，决策提速 4–5 倍</li><li>跨部门追问从 3 天压缩到 5 分钟</li></ul>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="p-img"><img src="assets/ws-detail.jpg" alt="出海营销 Agent" loading="lazy"><span class="arw">↗</span></div>
+          <div class="p-body"><div class="p-tag">跨境出海</div><h3>一站式出海营销 Agent 矩阵</h3>
+            <p>7 个 Agent 覆盖从洞察到赢单：市场洞察 / 寻客 / 寻标 / 方案 / 商函 / 触达 / 应标。</p>
+            <ul><li>覆盖 100+ 国家，支持 8+ 语种</li><li>多源数据：搜索引擎 / LinkedIn / 工商 / 招投标</li><li>应标 Agent 节省 80% 工作量</li></ul>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="p-img"><img src="assets/recorder.png" alt="录音卡" loading="lazy"><span class="arw">↗</span></div>
+          <div class="p-body"><div class="p-tag">B2C 对话智能</div><h3>话术质检与销售陪练</h3>
+            <p>智慧工牌 + 胸卡录音卡覆盖高频对话场景，形成录音—质检—优化—对练—报表闭环。</p>
+            <ul><li>按 6 大节点自动评分：开场 / 探询 / 介绍 / 异议 / 促单 / 合规</li><li>汽车 4S / 银行网点 / 房产 / 零售门店</li><li>优秀话术跨门店、跨品牌沉淀复制</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="block-label"><span class="cdot"></span>能力建设作品 · 我梳理的宣传图与接入 SOP</div>
+      <div class="work-gallery">
+        <figure><img src="assets/sop-fullflow.jpg" alt="企业Bot接入与Agent使用全链路" loading="lazy"><figcaption><b>企业 Bot 接入与 Agent 使用全链路</b>从「接入配置」到「IM 发起 Ask」再到「任务回传与管理」的 5 步链路，含关键控制链与异常兜底。</figcaption></figure>
+        <figure><img src="assets/sop-config.jpg" alt="百销平台配置流程" loading="lazy"><figcaption><b>百销平台配置流程图</b>接入 Bot → 绑定 Agent → 配置权限 → 验证上线，把复杂配置沉淀为可自助的操作规范。</figcaption></figure>
+        <figure><img src="assets/sop-value.jpg" alt="百销业务价值全景" loading="lazy"><figcaption><b>业务价值全景图</b>把 AI 能力带进团队日常沟通：能力就在聊天里、安全可控、信息不再割裂。</figcaption></figure>
+        <figure><img src="assets/sop-checklist.jpg" alt="客户侧接入准备清单" loading="lazy"><figcaption><b>客户侧接入准备清单</b>把交付前置条件标准化，降低客户接入成本、提升落地效率。</figcaption></figure>
+      </div>
+
+      <div class="block-label"><span class="cdot"></span>评估体系 · Evals are the new PRD</div>
+      <p class="job-lead" style="margin-top:0;font-size:clamp(15px,1.3vw,18px)">做 AI 产品，<b>判断「好不好」比「做出来」更难，也更值钱</b>。我建立过三套评估体系，覆盖提示词质量、Agent 产出质量、架构选型——每一套都有对照组、量化指标和迭代闭环。</p>
+
+      <article class="eval-card spot" style="margin-top:26px">
+        <div class="eval-top"><div><div class="tag-n">Case 01 · 提示词质量</div><h3>三端会议纪要总结质量评估</h3><div class="role">WiseNote · 从「提示词调优」到「可评测的质量闭环」</div></div>
+          <div class="eval-badges"><span>P0/P1/P2 分层</span><span>8 项指标</span><span>多模型对照</span></div></div>
+        <div class="eval-body">
+          <p>把会议纪要质量从「看着还行」变成可量化：定义 <b>信息保留优先级 P0/P1/P2</b>、三档详细程度强制边界，建立 <b>6 维加权评分 + 事实风险扣分</b>的自动评测脚本，用同一批真实会议做多平台、多模型对照，驱动提示词 0.0→1.0→2.0 迭代。</p>
+          <div class="metric-row" data-w="0.44"><span class="m-name">百智线上</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">2.2</span></div>
+          <div class="metric-row" data-w="0.62"><span class="m-name">优化后测试版</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">3.1</span></div>
+          <div class="metric-row" data-w="0.88"><span class="m-name">对照组 · 钉钉</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">4.4</span></div>
+          <details class="evidence"><summary>查看评估方法与关键洞察</summary><div class="ev-inner"><ul>
+            <li><b>6 维加权评分</b>：重要句段覆盖 40% + 关键词重合 20% + 行动风险沉淀 15% + 业务要素 10% + 结构完整 10% + 压缩合理性 5%，并对「未匹配数字」做事实风险扣分。</li>
+            <li><b>真实测试集</b>：10 个百智会议 + 9 个菲沃泰场景转录文本，多模型（gpt5.0 / gpt5.4 / V4 flash）横向对照。</li>
+            <li><b>关键洞察</b>：「看起来最像正式纪要的版本，可靠性反而最低」——因为会补全原文没有的地点、角色、验收标准。据此把「真实性规则 + 输出前质检」写进提示词底座。</li>
+            <li><b>落地机制</b>：8 项质量指标产品化为生成后质检，不达标自动触发二次补全；长会议增加「分段抽取→合并→覆盖率质检」链路。</li>
+          </ul></div></details>
+        </div>
+      </article>
+
+      <article class="eval-card spot">
+        <div class="eval-top"><div><div class="tag-n">Case 02 · Agent 评测平台</div><h3>Multi-Agent 质量评测功能建设</h3><div class="role">百智工作台 · 我主导撰写的 PRD（V1.0）</div></div>
+          <div class="eval-badges"><span>RACE + FACT</span><span>DeepResearch Bench</span><span>动态权重</span></div></div>
+        <div class="eval-body">
+          <p>针对「人工评估维度单一、主观性强、成本高、缺陷难溯源」的痛点，把评测做成<b>平台化能力</b>：RACE 评估报告质量（全面性/洞察力/指令遵循/可读性），FACT 核查引用可信度（引用准确率/有效引用数），基于参考报告做<b>自适应标准 + 动态权重</b>评估。</p>
+          <div class="metric-row" data-w="0.85"><span class="m-name">全面性 COMP</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">25%</span></div>
+          <div class="metric-row" data-w="0.9"><span class="m-name">洞察力 Insight</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">30%</span></div>
+          <div class="metric-row" data-w="0.8"><span class="m-name">指令遵循 INST</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">20%</span></div>
+          <details class="evidence"><summary>查看评测框架与决策细节</summary><div class="ev-inner"><ul>
+            <li><b>测评基准</b>：DeepResearch Bench 标准协议；RACE 判别模型 Gemini-2.5-Pro，FACT 验证模型 Gemini-2.5-Flash。</li>
+            <li><b>四级评分结构</b>：核心维度（4 项）→ 二级维度 → 高分/低分影响分析 → 综合改进建议，输出可下载的 Word/MD 报告。</li>
+            <li><b>权限与治理</b>：admin 可用、builder/user 不可见；任务名全局唯一 + 敏感词校验；状态流转（进行中/已完成/异常中断）与筛选、分页、实时更新。</li>
+            <li><b>从 0 到 1 的案例</b>：应用户「如何科学评估 Multi-Agent 协作产出」的真实需求，独立完成痛点定义、方案设计、原型与完整规则文档。</li>
+          </ul></div></details>
+        </div>
+      </article>
+
+      <article class="eval-card spot">
+        <div class="eval-top"><div><div class="tag-n">Case 03 · 架构选型评测</div><h3>Multi-Agent vs Agent loop + Skills</h3><div class="role">用受控对照实验，回答「该用什么架构」</div></div>
+          <div class="eval-badges"><span>同任务同模型</span><span>6 维加权</span><span>耗时对照</span></div></div>
+        <div class="eval-body">
+          <p>不是凭感觉选架构，而是做<b>受控实验</b>：统一业务指令、统一生成模型（Claude Sonnet 4）、统一底层 prompt，由 Gemini 3 站在律师/售前视角按 6 维加权评分，对比两种架构在两个垂直场景的产出质量与成本。</p>
+          <div class="metric-row" data-w="0.81"><span class="m-name">海外选址 · Multi-Agent</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">8.1</span></div>
+          <div class="metric-row" data-w="0.94"><span class="m-name">海外选址 · Loop+Skills</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">9.4</span></div>
+          <div class="metric-row" data-w="0.85"><span class="m-name">销售方案 · Multi-Agent</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">8.5</span></div>
+          <div class="metric-row" data-w="0.95"><span class="m-name">销售方案 · Loop+Skills</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val">9.5</span></div>
+          <details class="evidence"><summary>查看实验设计与结论</summary><div class="ev-inner"><ul>
+            <li><b>控制变量</b>：统一 input、统一生成模型 Claude Sonnet 4、统一 prompt；不可控变量（联网搜索范围）明确标注。</li>
+            <li><b>评分维度</b>：数据准确性、洞察深度、可执行力、合规专业度、真实可用性、战略价值，各 10–20% 加权。</li>
+            <li><b>关键结论</b>：Agent loop+skills 在合规专业度（9.8 vs 8.0）、可执行力（9.5 vs 7.5）上优势明显，且报告耗时从 <b>50 分钟降到 10 分钟</b>。</li>
+            <li><b>演进判断</b>：短期 Skills 更易落地，中期 Skills + Agent 混合，长期 AI 自主构建技能并动态复用——为平台技术路线提供决策依据。</li>
+          </ul></div></details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 工作详述 · 倒序 2：科大讯飞（蓝） ============ -->
+  <section id="job-iflytek" class="job-section seg-blue">
+    <div class="reveal">
+      <div class="sec-no" aria-hidden="true">04&nbsp;/</div>
+      <div class="job-head">
+        <div class="left">
+          <div class="job-chip shimmer"><span class="cdot"></span>2025.02 — 2025.10</div>
+          <h2 class="job-title">科大讯飞 · <span class="co">人工智能模型平台</span></h2>
+          <div class="job-role"><b>AI 产品经理</b> · 智能体平台运营与生态建设</div>
+        </div>
+        <div class="job-period">2025.02 — 2025.10<small>8 months</small></div>
+      </div>
+      <p class="job-lead">在国产大模型与智能体平台一线，负责<b>智能体平台运营与生态建设</b>：让平台能力被真实场景用起来，把零散的 Agent、工具与模板沉淀为可复用的生态资产。</p>
+      <div class="plain-grid">
+        <div class="plain-block spot">
+          <h4><span class="cdot"></span>主要工作</h4>
+          <ul>
+            <li>围绕智能体平台，梳理并运营 <b>Skill / MCP 工具生态</b>，推动 500+ 工具与模板的接入、分类与上架规范</li>
+            <li>面向垂直场景设计并交付 <b>10+ 场景 Agent</b>，覆盖办公、研究、内容生产等高频任务</li>
+            <li>建立平台能力的使用反馈闭环：从场景数据识别高频诉求，反哺平台路线图与模板迭代</li>
+            <li>支撑生态合作与售前 Demo，把平台能力转化为可演示、可讲解、可落地的方案</li>
+          </ul>
+        </div>
+        <div class="plain-block spot">
+          <h4><span class="cdot"></span>能力沉淀</h4>
+          <p>这段经历让我建立起对 <b>大模型能力边界、Agent 生态运作、平台型产品增长</b> 的系统认知，也为后来在百融主导 <b>Agent 平台治理与评估体系</b> 打下基础——从「让能力被用起来」到「让能力可靠、可评测、可规模化」。</p>
+          <div class="pic"><img src="assets/ws-task.jpg" alt="智能体平台与任务场景" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 工作详述 · 倒序 3：北京银联信（琥珀） ============ -->
+  <section id="job-yinlianxin" class="job-section seg-amber">
+    <div class="reveal">
+      <div class="sec-no" aria-hidden="true">05&nbsp;/</div>
+      <div class="job-head">
+        <div class="left">
+          <div class="job-chip shimmer"><span class="cdot"></span>2021.10 — 2024.10</div>
+          <h2 class="job-title">北京银联信 · <span class="co">财务与数据系统</span></h2>
+          <div class="job-role"><b>产品经理</b> · 财务系统 0-1 搭建与迭代</div>
+        </div>
+        <div class="job-period">2021.10 — 2024.10<small>3 years</small></div>
+      </div>
+      <p class="job-lead">职业生涯的起点，也是产品基本功的练兵场：独立完成<b>财务与数据系统从 0 到 1 的搭建与持续迭代</b>，在强规则、强合规、强精度的业务里，学会把复杂流程拆成可靠的产品逻辑。</p>
+      <div class="plain-grid">
+        <div class="plain-block spot">
+          <h4><span class="cdot"></span>主要工作</h4>
+          <ul>
+            <li>负责 <b>财务系统 0-1 搭建</b>：需求调研、流程建模、PRD 与原型、上线与迭代的完整闭环</li>
+            <li>处理账务、报表、对账等 <b>强规则业务逻辑</b>，建立字段口径、校验规则与异常处理机制</li>
+            <li>与研发、财务、业务多方协作，把线下流程系统化，持续跟进上线后的使用反馈与优化</li>
+            <li>沉淀数据口径与报表能力，支撑经营分析与决策</li>
+          </ul>
+        </div>
+        <div class="plain-block spot">
+          <h4><span class="cdot"></span>与后续工作的衔接</h4>
+          <p>金融数学的专业背景 + 财务系统的严谨训练，让我对 <b>数据准确性、流程合规、指标口径</b> 格外敏感。这套「把业务拆成可验证规则」的能力，后来直接迁移到 <b>评估体系设计与事实风险扣分</b>——也是我强调「Evals are the new PRD」的底层来源。</p>
+          <div class="tag-cloud" style="margin-top:18px">
+            <span class="t">0-1 搭建</span><span class="t">流程建模</span><span class="t">数据口径</span>
+            <span class="t">合规校验</span><span class="t">报表分析</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card beam spot reveal">
+      <div class="sec-no" style="--seg:var(--c1)" aria-hidden="true">06&nbsp;/</div>
+      <div class="lead">聊聊 <b>AI 产品、Agent 平台</b>，或一次合作。</div>
+      <a class="mail" href="mailto:759644551@qq.com">759644551@qq.com</a>
+      <div class="foot">
+        <div>电话 <a href="tel:18323533148">18323533148</a> &nbsp;·&nbsp; 北京 · 随时到岗</div>
+        <div><a href="mailto:759644551@qq.com">Email me ↗</a></div>
+      </div>
+      <div class="rainbow foot-rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ===== 自定义光标：指针箭头，跟手 + 按移动方向轻微倾斜 + 彩虹描边循环 =====
+(function(){
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!fine) return;
+  var arrow=document.getElementById('cursorArrow');
+  if(!arrow) return;
+  var palette=[[224,83,74],[222,138,44],[201,160,43],[47,169,140],[59,125,216],[181,86,158]];
+  var mx=innerWidth/2,my=innerHeight/2,ax=mx,ay=my,moved=false,ci=0,tilt=0;
+  document.body.classList.add('cursor-active');
+  window.addEventListener('mousemove',function(e){
+    mx=e.clientX;my=e.clientY;
+    if(!moved){moved=true;ax=mx;ay=my;document.body.classList.add('cursor-ready')}
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){document.body.classList.remove('cursor-ready')});
+  document.addEventListener('mouseenter',function(){if(moved)document.body.classList.add('cursor-ready')});
+  setInterval(function(){
+    ci=(ci+1)%palette.length;
+    var c=palette[ci];
+    arrow.style.color='rgb('+c[0]+','+c[1]+','+c[2]+')';
+  },1600);
+  (function tick(){
+    ax+=(mx-ax)*0.35; ay+=(my-ay)*0.35;      // 跟手但带一点缓冲
+    var vx=mx-ax;
+    var target=Math.max(-10,Math.min(10,vx*0.22));  // 移动方向轻微倾斜
+    tilt+=(target-tilt)*0.18;
+    arrow.style.transform='translate('+ax.toFixed(1)+'px,'+ay.toFixed(1)+'px) rotate('+tilt.toFixed(2)+'deg)';
+    requestAnimationFrame(tick);
+  })();
+  var targets='a,button,.card,.stat,.cap,.duty,.proj,.eval-card,summary,figure,.tl-item,.tag-cloud .t,.plain-block';
+  document.addEventListener('mouseover',function(e){if(e.target.closest(targets))document.body.classList.add('cursor-hover')});
+  document.addEventListener('mouseout',function(e){if(e.target.closest(targets)&&!e.relatedTarget?.closest?.(targets))document.body.classList.remove('cursor-hover')});
+})();
+
+// ===== 滚动导航 =====
+(function(){
+  var onScroll=function(){document.body.classList.toggle('scrolled',window.scrollY>30)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+
+// ===== 彩虹丝带流光：平滑曲线拖尾（非粒子），颜色沿带渐变、速度越快越亮 =====
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var cv=document.getElementById('trailCanvas'),ctx=cv.getContext('2d');
+  var dpr=Math.min(devicePixelRatio||1,2),W=0,H=0;
+  function resize(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  resize();addEventListener('resize',resize);
+  // 6 色 → 36 段平滑彩虹插值
+  var PAL=[[224,83,74],[222,138,44],[201,160,43],[47,169,140],[59,125,216],[181,86,158]];
+  var COLORS=[];
+  for(var s=0;s<PAL.length;s++){
+    var a=PAL[s],b=PAL[(s+1)%PAL.length];
+    for(var k=0;k<6;k++){
+      var t=k/6;
+      COLORS.push([Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)]);
+    }
+  }
+  var pts=[],px=innerWidth/2,py=innerHeight/2,hot=false,lastT=0;
+  var targets='a,button,.card,.stat,.cap,.duty,.proj,.eval-card,summary,figure,.tl-item,.tag-cloud .t,.plain-block';
+  document.addEventListener('mouseover',function(e){if(e.target.closest(targets))hot=true});
+  document.addEventListener('mouseout',function(e){if(e.target.closest(targets)&&!e.relatedTarget?.closest?.(targets))hot=false});
+  addEventListener('mousemove',function(e){
+    var now=performance.now();
+    if(now-lastT>16){pts.push({x:e.clientX,y:e.clientY,t:now});lastT=now}
+    if(pts.length>36)pts.splice(0,pts.length-36);
+  },{passive:true});
+  (function draw(){
+    var now=performance.now(),MAX=560;
+    ctx.clearRect(0,0,W,H);
+    pts=pts.filter(function(p){return now-p.t<MAX});
+    var n=pts.length;
+    if(n>2){
+      ctx.lineCap='round';ctx.lineJoin='round';
+      for(var pass=0;pass<2;pass++){
+        for(var i=1;i<n-1;i++){
+          var prev=pts[i-1],p=pts[i],next=pts[i+1];
+          var age=1-(now-p.t)/MAX;
+          var speed=Math.hypot(p.x-prev.x,p.y-prev.y);
+          var boost=Math.min(1,speed/26);
+          var t=i/(n-1);
+          var c=COLORS[Math.floor(t*(COLORS.length-1))];
+          var base=pass===0?(7+9*t):(2.4+3.6*t);
+          var alpha=pass===0?(0.16*age):(0.42*age);
+          alpha*=(0.5+0.5*boost)*(hot?1.3:1);
+          ctx.strokeStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+alpha.toFixed(3)+')';
+          ctx.lineWidth=base*(0.7+0.55*boost)*(hot?1.25:1);
+          ctx.beginPath();
+          ctx.moveTo((prev.x+p.x)/2,(prev.y+p.y)/2);
+          ctx.quadraticCurveTo(p.x,p.y,(p.x+next.x)/2,(p.y+next.y)/2);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// ===== Spotlight 追光：光晕跟随鼠标在卡片内移动 =====
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.addEventListener('mousemove',function(e){
+    var el=e.target.closest('.spot');
+    if(!el)return;
+    var r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+})();
+
+// ===== Magnetic / Proximity：鼠标靠近时元素朝鼠标方向轻微偏移 =====
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var els=[...document.querySelectorAll('.magnet,.tag-cloud .t')];
+  if(!els.length)return;
+  var mx=-9999,my=-9999;
+  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+  var st=els.map(function(){return {x:0,y:0,tx:0,ty:0}});
+  (function tick(){
+    for(var i=0;i<els.length;i++){
+      var el=els[i],r=el.getBoundingClientRect();
+      var cx=r.left+r.width/2,cy=r.top+r.height/2;
+      var dx=mx-cx,dy=my-cy,dist=Math.hypot(dx,dy);
+      if(dist<130&&dist>0.5){
+        var f=Math.min(1,(130-dist)/130);
+        st[i].tx=dx/dist*10*f; st[i].ty=dy/dist*8*f;
+      }else{st[i].tx=0;st[i].ty=0}
+      st[i].x+=(st[i].tx-st[i].x)*0.16;
+      st[i].y+=(st[i].ty-st[i].y)*0.16;
+      if(Math.abs(st[i].x)>0.05||Math.abs(st[i].y)>0.05){
+        el.style.transform='translate3d('+st[i].x.toFixed(2)+'px,'+st[i].y.toFixed(2)+'px,0)';
+      }else if(el.style.transform){
+        el.style.transform='';
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// ===== Hero 视差 =====
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var h1=document.querySelector('.home h1'),tag=document.querySelector('.home .tagline');
+  var tx=0,ty=0,cx=0,cy=0;
+  window.addEventListener('mousemove',function(e){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+  (function tick(){
+    cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+    if(h1)h1.style.transform='translate('+(cx*-12)+'px,'+(cy*-8)+'px)';
+    if(tag)tag.style.transform='translate('+(cx*6)+'px,'+(cy*4)+'px)';
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// ===== reveal =====
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+// ===== 数字 count up =====
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  var el=e.target,target=+el.dataset.count,suf=el.dataset.suf||'',start=null;
+  var step=function(ts){if(!start)start=ts;var p=Math.min((ts-start)/1100,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(target*ease)+suf;if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);cio.unobserve(el);
+})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+
+// ===== 指标条动画 =====
+var mio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  e.target.querySelectorAll('.metric-row').forEach(function(row,i){
+    row.style.setProperty('--w',row.dataset.w||'.8');
+    setTimeout(function(){row.classList.add('in')},110*i);
+  });
+  mio.unobserve(e.target);
+})},{threshold:.2});
+document.querySelectorAll('.eval-card').forEach(function(el){mio.observe(el)});
+
+// ===== 滚动进度条：彩虹随页面推进 =====
+(function(){
+  var bar=document.getElementById('scrollProgress');
+  if(!bar)return;
+  function update(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    bar.style.transform='scaleX('+p.toFixed(4)+')';
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+
+// ===== Scrollspy：导航高亮 + 侧边圆点当前章节 =====
+(function(){
+  var secs=[
+    {id:'home',nav:'a[href="#home"]',dot:0},
+    {id:'timeline',nav:'a[href="#timeline"]',dot:1},
+    {id:'job-bairong',nav:'a[href="#job-bairong"]',dot:2},
+    {id:'job-iflytek',nav:'a[href="#job-bairong"]',dot:3},
+    {id:'job-yinlianxin',nav:'a[href="#job-bairong"]',dot:4},
+    {id:'contact',nav:'a[href="#contact"]',dot:5}
+  ];
+  var dotLinks=[...document.querySelectorAll('.dots a')];
+  var els=secs.map(function(s){return document.getElementById(s.id)}).filter(Boolean);
+  function spy(){
+    var y=scrollY+innerHeight*0.35,cur=0;
+    els.forEach(function(el,i){if(el.getBoundingClientRect().top+scrollY<=y)cur=i});
+    // cur 是 secs 里实际命中的索引（els 与 secs 同序）
+    // 注意：三个 job 段共用同一个「工作经历」导航链接，须整组判定，避免后段 toggle(false) 抵消前段
+    var curSel='.navlinks '+secs[cur].nav;
+    document.querySelectorAll('.navlinks a').forEach(function(a){
+      a.classList.toggle('active',a.matches(curSel));
+    });
+    var activeSec=secs[cur];
+    dotLinks.forEach(function(a,i){a.classList.toggle('active',i===activeSec.dot)});
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  window.addEventListener('resize',spy);
+  spy();
+})();
+</script>
+</body>
+</html>
