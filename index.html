@@ -340,6 +340,77 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
 .contact-lines:hover .cl:nth-child(3){transition-delay:.08s}
 .magnet{will-change:transform}
 
+/* ===== 百融：平台底座能力卡 + 垂直场景 Tab ===== */
+/* 平台底座 · 6 能力卡：滚动进入时逐张点亮 + 顶部流光扫过 */
+.found-lead{font-size:14px;color:var(--body);line-height:1.75;max-width:74ch;margin-bottom:22px}
+.found-lead b{color:var(--ink);font-weight:700}
+.foundation{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+.fcard{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:22px 22px 24px;overflow:hidden;opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.foundation.in .fcard{opacity:1;transform:none}
+.foundation.in .fcard:nth-child(1){transition-delay:.05s}
+.foundation.in .fcard:nth-child(2){transition-delay:.11s}
+.foundation.in .fcard:nth-child(3){transition-delay:.17s}
+.foundation.in .fcard:nth-child(4){transition-delay:.23s}
+.foundation.in .fcard:nth-child(5){transition-delay:.29s}
+.foundation.in .fcard:nth-child(6){transition-delay:.35s}
+.fcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--fc1,var(--c4)),var(--fc2,var(--c5)));transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1) .3s} /* taste-skill-ignore */
+.foundation.in .fcard::before{transform:scaleX(1)}
+.fcard:hover{border-color:var(--fc1,var(--seg));transform:translateY(-4px)}
+.fcard .fico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--fsoft,var(--seg-soft));color:var(--fc1,var(--seg));margin-bottom:14px}
+.fcard .fico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fcard h4{font-size:16px;font-weight:700;color:var(--ink);line-height:1.35}
+.fcard .fsub{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fc1,var(--seg));margin-top:3px}
+.fcard p{font-size:13px;color:var(--body);line-height:1.7;margin-top:10px}
+.fcard p b{color:var(--ink);font-weight:700}
+.fcard .ftags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fcard .ftags span{font-size:11px;font-weight:600;color:var(--body);background:var(--surface-2);border-radius:6px;padding:4px 9px}
+
+/* 垂直场景：Tab 切换 + 截图 */
+.scenes{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}
+.scene-tabs{display:flex;gap:0;border-bottom:2px solid var(--line);background:var(--surface-2)}
+.scene-tab{flex:1;border:0;background:transparent;font-family:var(--font-text);font-size:14px;font-weight:700;color:var(--body);padding:18px 12px;cursor:pointer;position:relative;transition:color .25s,background .25s}
+.scene-tab:hover{color:var(--ink);background:#fff}
+.scene-tab.active{color:var(--seg);background:#fff}
+.scene-tab.active::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--seg)}
+.scene-tab .st-idx{font-family:var(--font-display);font-size:11px;opacity:.6;margin-right:7px}
+.scene-panel{display:none;padding:28px 30px 30px}
+.scene-panel.active{display:block;animation:sceneIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes sceneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.scene-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.scene-head h3{font-size:clamp(19px,2vw,26px);font-weight:700;color:var(--ink)}
+.scene-head p{font-size:13.5px;color:var(--body);line-height:1.75;margin-top:8px;max-width:62ch}
+.scene-head p b{color:var(--ink);font-weight:700}
+.scene-kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.scene-kpis span{font-size:12px;font-weight:700;color:var(--seg);background:var(--seg-soft);border-radius:8px;padding:8px 13px;font-variant-numeric:tabular-nums}
+.scene-kpis span b{font-family:var(--font-display);font-size:16px;margin-right:4px}
+.scene-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.scene-sub{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--bg);transition:border-color .25s,transform .25s}
+.scene-sub:hover{border-color:var(--seg);transform:translateY(-3px)}
+.scene-sub .sn{font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--seg)}
+.scene-sub h5{font-size:13.5px;font-weight:700;color:var(--ink);margin:5px 0 3px;line-height:1.4}
+.scene-sub p{font-size:11.5px;color:var(--body);line-height:1.6}
+.scene-shot{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr;gap:0}
+.scene-shot img{width:100%;height:100%;max-height:330px;object-fit:cover;object-position:top left}
+.scene-shot .sc-note{padding:24px 24px;background:var(--surface-2)}
+.scene-shot .sc-note b{display:block;font-size:15px;color:var(--ink);margin-bottom:10px}
+.scene-shot .sc-note ul{list-style:none;padding:0}
+.scene-shot .sc-note li{font-size:13px;color:var(--body);padding:7px 0 7px 18px;position:relative;line-height:1.6}
+.scene-shot .sc-note li::before{content:'→';position:absolute;left:0;color:var(--seg);font-weight:700}
+
+/* 阶段节点时间轴：滚动点亮 + 流光 */
+.phase-line{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.phase-line::before{content:'';position:absolute;top:19px;left:8%;right:8%;height:2px;background:var(--line);z-index:0}
+.phase-line::after{content:'';position:absolute;top:19px;left:8%;height:2px;width:0;background:linear-gradient(90deg,var(--c4),var(--c5),var(--c6));z-index:1;transition:width 1.6s cubic-bezier(.2,.8,.2,1)} /* taste-skill-ignore */
+.phase-line.in::after{width:84%}
+.phase{position:relative;z-index:2;text-align:center;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.phase-line.in .phase{opacity:1;transform:none}
+.phase-line.in .phase:nth-child(1){transition-delay:.15s}
+.phase-line.in .phase:nth-child(2){transition-delay:.6s}
+.phase-line.in .phase:nth-child(3){transition-delay:1.05s}
+.phase .pdot{width:40px;height:40px;border-radius:50%;margin:0 auto 14px;background:var(--surface);border:2px solid var(--seg);display:flex;align-items:center;justify-content:center;color:var(--seg);font-family:var(--font-display);font-weight:700;font-size:14px;outline:5px solid var(--bg)}
+.phase h4{font-size:16px;font-weight:700;color:var(--ink)}
+.phase .pdesc{font-size:12.5px;color:var(--body);line-height:1.65;margin-top:6px;max-width:30ch;margin-left:auto;margin-right:auto}
+
 /* ===== 章节感知：进度条 / scrollspy / 侧边圆点 / 幽灵编号 ===== */
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;transform:scaleX(0);transform-origin:left;will-change:transform}
 .scroll-progress .rainbow{height:4px}
@@ -376,6 +447,15 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
   .proj-grid{grid-template-columns:1fr}
   .work-gallery{grid-template-columns:1fr}
   .plain-grid{grid-template-columns:1fr}
+  .foundation{grid-template-columns:1fr 1fr}
+  .scene-subs{grid-template-columns:1fr 1fr}
+  .scene-shot{grid-template-columns:1fr}
+  .scene-shot img{max-height:230px;object-fit:contain;object-position:top left;background:var(--bg)}
+  .phase-line{grid-template-columns:1fr;gap:22px}
+  .phase-line::before,.phase-line::after{display:none}
+  .phase{display:flex;align-items:center;gap:14px;text-align:left}
+  .phase .pdot{margin:0;flex:none}
+  .phase .pdesc{margin:0;max-width:none}
   .tl-item{grid-template-columns:96px 1fr;gap:14px;padding:18px 14px 18px 42px}
   .tl-badge{display:none}
   .metric-row .m-name{width:118px;font-size:12px}
@@ -388,6 +468,11 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
   .navlinks a{font-size:11px;letter-spacing:.02em}
   .overview-stats{grid-template-columns:1fr 1fr}
   .stat{padding:20px 18px}
+  .foundation{grid-template-columns:1fr}
+  .scene-subs{grid-template-columns:1fr}
+  .scene-panel{padding:22px 18px}
+  .scene-tab{font-size:12px;padding:14px 4px}
+  .scene-tab .st-idx{display:none}
   .contact .mail{font-size:clamp(26px,8vw,44px)}
   .sec-head{font-size:32px}
 }
@@ -522,13 +607,63 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
         </div>
         <div class="job-period">2025.10 — 至今<small>Current</small></div>
       </div>
-      <p class="job-lead">负责的不只是功能交付，而是围绕企业级 Agent 平台，打通「<b>需求洞察 → 能力建设 → 质量评估</b>」的完整链路——<b>把 AI 能力，从「能用」做到可评测 · 可治理 · 可规模化</b>，让智能体在真实业务里可靠、可控、可追溯。</p>
+      <p class="job-lead">围绕「<b>三端一体的 AI 基础能力</b> × <b>Agent 赋能垂直场景</b>」双轮驱动：向下搭好平台底座与生态，向上把 Agent 做进法商财税、销售管理、人力资源的真实业务流——<b>把 AI 从「能用」做到可评测 · 可治理 · 可规模化复用</b>，让智能体可靠、可控、可追溯，真正沉淀为企业的组织能力。</p>
 
-      <div class="block-label"><span class="cdot"></span>三条主线 · 我的核心职责</div>
+      <div class="block-label"><span class="cdot"></span>阶段推进 · 从底座到场景的三级跃迁</div>
+      <div class="phase-line">
+        <div class="phase"><div class="pdot">01&nbsp;</div><h4>搭底座</h4><p class="pdesc">三端一体 AI 基础能力：通用助手 · 双模式工作台 · 知识库与生态广场</p></div>
+        <div class="phase"><div class="pdot">02&nbsp;</div><h4>通场景</h4><p class="pdesc">Agent 下沉垂直业务：法商财税 · 销售管理 · 人力资源，嵌入 IM 日常工作流</p></div>
+        <div class="phase"><div class="pdot">03&nbsp;</div><h4>可规模</h4><p class="pdesc">评测体系 + 模板社区 + 企业治理，把单点能力沉淀为可复用的组织资产</p></div>
+      </div>
+
+      <div class="block-label"><span class="cdot"></span>核心职责 · 需求洞察 / 平台建设 / 质量评估</div>
       <div class="duty-grid">
         <div class="duty spot"><span class="no">Insight</span><h4>需求洞察与技术选型</h4><p>横向调研 <b>YouMind / SkyWork / Coze / Kimi / Cursor</b> 的 Skills 体系，6 维度对比，结合百智定位输出 <b>P0/P1/P2 落地优先级</b>，把竞品洞察变成产品路线图。</p></div>
         <div class="duty spot"><span class="no">Build</span><h4>平台能力建设</h4><p>主导 <b>Bot 接入 × Agent 绑定 × 权限配置 × 任务回传</b> 全链路；设计身份映射、权限前置校验、上下文隔离、审计留痕等<b>企业级治理能力</b>。</p></div>
         <div class="duty spot"><span class="no">Evaluate</span><h4>评估体系产品化</h4><p>把「质量好不好」从主观判断变成<b>可量化的评测系统</b>：RACE + FACT 双框架、6 维加权评分、多模型对照，让每次迭代都有尺子。</p></div>
+      </div>
+
+      <div class="block-label"><span class="cdot"></span>三端一体 · 平台底座能力建设</div>
+      <div class="found-cap">
+        <p class="found-lead">以「采集 → 理解 → 检索 → 执行 → 交付」为主线，把零散能力沉淀为<b>可复用、可治理、可规模化</b>的平台底座。6 大模块协同，支撑上层场景快速组装。</p>
+      </div>
+      <div class="foundation">
+        <div class="fcard" style="--fc1:var(--c4);--fc2:var(--c5);--fsoft:rgba(47,169,140,.12)">
+          <div class="fico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <h4>通用问答助手 · 小智 Agent</h4><div class="fsub">Assistant · Memory</div>
+          <p>负责回答质量闭环与记忆体系：<b>Agent 回答测评与调优</b>、定时任务、上下文与用户记忆管理，多源数据经 <b>MCP 接入</b>统一供给。</p>
+          <div class="ftags"><span>测评调优</span><span>用户记忆</span><span>MCP 接入</span></div>
+        </div>
+        <div class="fcard" style="--fc1:var(--c5);--fc2:var(--c6);--fsoft:rgba(59,125,216,.12)">
+          <div class="fico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+          <h4>Agent 工作台 · 双模式</h4><div class="fsub">Multi-Agent / Agent Loop</div>
+          <p>建设平台核心运行基座：<b>Multi-Agent 协作</b>与 <b>Agent Loop + Skills</b> 两大模式，配套任务分发、技能挂载与执行追踪。</p>
+          <div class="ftags"><span>Multi-Agent</span><span>Agent Loop</span><span>任务分发</span></div>
+        </div>
+        <div class="fcard" style="--fc1:var(--c6);--fc2:var(--c1);--fsoft:rgba(181,86,158,.12)">
+          <div class="fico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <h4>知识库与 RAG 库</h4><div class="fsub">Retrieval · Knowledge</div>
+          <p>打通闪念、录音卡收音、个人与团队知识库的<b>采集 / 处理 / 接入</b>链路，构建向量化 RAG 检索底座，为问答与场景 Agent 供数。</p>
+          <div class="ftags"><span>RAG 向量检索</span><span>多源采集</span><span>知识库</span></div>
+        </div>
+        <div class="fcard" style="--fc1:var(--c2);--fc2:var(--c3);--fsoft:rgba(222,138,44,.12)">
+          <div class="fico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h4>生态广场 · 三大市场</h4><div class="fsub">Skill / Connector / Template</div>
+          <p>调研 GitHub 等开源热点，对接 WorkBuddy / 千问办公 / 飞书豆包生态，建成 <b>Skill 技能广场 + MCP 连接器广场 + 模板社区</b>。</p>
+          <div class="ftags"><span>500+ 官方 Skill</span><span>自定义 MCP</span><span>模板社区</span></div>
+        </div>
+        <div class="fcard" style="--fc1:var(--c3);--fc2:var(--c4);--fsoft:rgba(201,160,43,.13)">
+          <div class="fico"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+          <h4>ToB 企业管理后台</h4><div class="fsub">Governance · Rights</div>
+          <p>基于平台商业属性设计<b>管理权限、权益分配、IM 平台 Bot 配置</b>与策略入口，把企业级治理前置到配置层，安全可控。</p>
+          <div class="ftags"><span>权限治理</span><span>权益分配</span><span>BOT 配置</span></div>
+        </div>
+        <div class="fcard" style="--fc1:var(--c4);--fc2:var(--c5);--fsoft:rgba(47,169,140,.12)">
+          <div class="fico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/><path d="M18 14v3l2 1"/></svg></div>
+          <h4>CRM 业务平台打通</h4><div class="fsub">Data Pipeline</div>
+          <p>打通「硬件录音 → 会议核心数据沉淀 → 多方数据流转同步」链路，让 AI 产出回流 CRM，形成<b>采集—分析—行动</b>的业务闭环。</p>
+          <div class="ftags"><span>CRM 打通</span><span>数据流转</span><span>会议沉淀</span></div>
+        </div>
       </div>
 
       <div class="block-label"><span class="cdot"></span>重点项目 · Products</div>
@@ -569,6 +704,60 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
         <figure><img src="assets/sop-config.jpg" alt="百销平台配置流程" loading="lazy"><figcaption><b>百销平台配置流程图</b>接入 Bot → 绑定 Agent → 配置权限 → 验证上线，把复杂配置沉淀为可自助的操作规范。</figcaption></figure>
         <figure><img src="assets/sop-value.jpg" alt="百销业务价值全景" loading="lazy"><figcaption><b>业务价值全景图</b>把 AI 能力带进团队日常沟通：能力就在聊天里、安全可控、信息不再割裂。</figcaption></figure>
         <figure><img src="assets/sop-checklist.jpg" alt="客户侧接入准备清单" loading="lazy"><figcaption><b>客户侧接入准备清单</b>把交付前置条件标准化，降低客户接入成本、提升落地效率。</figcaption></figure>
+      </div>
+
+      <div class="block-label"><span class="cdot"></span>Agent 赋能垂直场景 · 3 大业务域</div>
+      <div class="scenes">
+        <div class="scene-tabs" role="tablist">
+          <button class="scene-tab active" data-scene="legal" role="tab"><span class="st-idx">01&nbsp;</span>法商财税</button>
+          <button class="scene-tab" data-scene="sales" role="tab"><span class="st-idx">02&nbsp;</span>销售管理</button>
+          <button class="scene-tab" data-scene="hr" role="tab"><span class="st-idx">03&nbsp;</span>人力资源</button>
+        </div>
+        <div class="scene-panel active" id="scene-legal" role="tabpanel">
+          <div class="scene-head">
+            <div>
+              <h3>法商财税 · 对接红圈所的专业场景 Agent 矩阵</h3>
+              <p>围绕海外业务，结合 <b>Multi-Agent 与 Agent Loop 双框架</b>，把资深律师的调研经验与方案方法论沉淀为可复用 Agent——从需求澄清、信息源确认、任务拆解到报告生成，<b>AI 产出专业初稿，律师只需优化</b>。</p>
+              <div class="scene-kpis"><span><b>4</b>大专业场景</span><span><b>41</b>分钟任务运行</span><span><b>40</b>页信息源</span><span><b>≈7</b>天初级分析师工作量</span></div>
+            </div>
+          </div>
+          <div class="scene-subs">
+            <div class="scene-sub"><div class="sn">01&nbsp;</div><h5>离岸信托架构设计</h5><p>多法域规则比对，自动生成架构方案与风险说明</p></div>
+            <div class="scene-sub"><div class="sn">02&nbsp;</div><h5>企业跨境投资选址</h5><p>深度分析各国市场环境与法规，1 小时出选址建议</p></div>
+            <div class="scene-sub"><div class="sn">03&nbsp;</div><h5>海外土地投资</h5><p>整合当地法规与案例，输出风险评分与合规建议</p></div>
+            <div class="scene-sub"><div class="sn">04&nbsp;</div><h5>海外投资管控平台选择</h5><p>综合企业基础与发展规划，匹配合适管控平台</p></div>
+          </div>
+          <div class="scene-shot">
+            <img src="assets/legal-trust.jpg" alt="离岸信托架构设计 Agent 成果" loading="lazy">
+            <div class="sc-note"><b>离岸信托 · 从问题到方案</b><ul><li>输入需求 → 选择报告提纲 → AI 拆解任务 → 整合海量信息 → 浏览编辑输出 PPT</li><li>需求 / 问答逻辑 / 方案模板 / 风险点自动入库，沉淀律所知识库</li><li>服务质量不再依赖个人，律所能力规模化复制</li></ul></div>
+          </div>
+        </div>
+        <div class="scene-panel" id="scene-sales" role="tabpanel">
+          <div class="scene-head">
+            <div>
+              <h3>销售管理 · IM BOT 赋能日常办公</h3>
+              <p>对接 IM 平台 Bot，接入<b>企业会议、知识库、闪念</b>等多渠道数据，打通 CRM 等销售业务平台——用户无需切换系统，在常用聊天窗口即可完成<b>定时任务、RAG 向量检索、智能问答、数据联动与主动推送</b>。</p>
+              <div class="scene-kpis"><span><b>7</b>类销售场景</span><span>会议 · CRM 联动</span><span>IM 内闭环</span></div>
+            </div>
+          </div>
+          <div class="scene-shot">
+            <img src="assets/sales-bot.jpg" alt="百销 BOT 赋能 IM 办公与销售场景" loading="lazy">
+            <div class="sc-note"><b>覆盖销售全流程</b><ul><li>销售日报 / 智能周报 / 工作管理与改进方案</li><li>提问销售助手 / 销售智能助手，自然语言查数据、找答案</li><li>BOT 消息触发与分发 → 定时推送给指定用户 / 群</li><li>跨 CRM 与客户数据联动，让「找信息」从小时级降到分钟级</li></ul></div>
+          </div>
+        </div>
+        <div class="scene-panel" id="scene-hr" role="tabpanel">
+          <div class="scene-head">
+            <div>
+              <h3>人力资源 · AI 面试官与候选人评估</h3>
+              <p>对接 IM 平台 Bot，将招聘高频环节 Agent 化：<b>AI 面试官面试题生成</b>、候选人评估与结构化分析——把面试官的经验转化为标准化、可复用的评估框架，降低对个体经验的依赖。</p>
+              <div class="scene-kpis"><span>面试题生成</span><span>候选人评估</span><span>结构化分析</span></div>
+            </div>
+          </div>
+          <div class="scene-shot">
+            <img src="assets/assistant-entry.jpg" alt="问答助手入口 · IM 内智能问答" loading="lazy">
+            <div class="sc-note"><b>能力在聊天里</b><ul><li>在 IM 内直接发起问答，调用知识库与连接器能力</li><li>能力组结构化呈现：会议 / 闪念 / 知识库 / 连接器</li><li>把分散的招聘判断标准，沉淀为可对话的评估 Agent</li></ul></div>
+          </div>
+        </div>
       </div>
 
       <div class="block-label"><span class="cdot"></span>评估体系 · Evals are the new PRD</div>
@@ -871,6 +1060,29 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
 // ===== reveal =====
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+// ===== 百融：垂直场景 Tab 切换 =====
+(function(){
+  var tabs=[...document.querySelectorAll('.scene-tab')];
+  if(!tabs.length)return;
+  function activate(name){
+    tabs.forEach(function(t){t.classList.toggle('active',t.dataset.scene===name)});
+    document.querySelectorAll('.scene-panel').forEach(function(p){p.classList.toggle('active',p.id==='scene-'+name)});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){activate(t.dataset.scene)})});
+})();
+
+// ===== 百融：平台底座 / 阶段时间轴 滚动进入点亮 =====
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.foundation,.phase-line').forEach(function(el){el.classList.add('in')});
+    return;
+  }
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}
+  })},{threshold:.2});
+  document.querySelectorAll('.foundation,.phase-line').forEach(function(el){io2.observe(el)});
+})();
 
 // ===== 数字 count up =====
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){
