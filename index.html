@@ -398,17 +398,21 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
 .scene-shot .sc-note li::before{content:'→';position:absolute;left:0;color:var(--seg);font-weight:700}
 
 /* 阶段节点时间轴：滚动点亮 + 流光 */
-.phase-line{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
-.phase-line::before{content:'';position:absolute;top:19px;left:8%;right:8%;height:2px;background:var(--line);z-index:0}
-.phase-line::after{content:'';position:absolute;top:19px;left:8%;height:2px;width:0;background:linear-gradient(90deg,var(--c4),var(--c5),var(--c6));z-index:1;transition:width 1.6s cubic-bezier(.2,.8,.2,1)} /* taste-skill-ignore */
-.phase-line.in::after{width:84%}
+.phase-line{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px;--track-y:19px}
+.phase-track{position:absolute;top:var(--track-y);left:16.66%;right:16.66%;height:2px;background:var(--line);z-index:0}
+.phase-track-fill{position:absolute;top:0;left:0;height:100%;width:0;background:var(--seg);opacity:.85}
+.phase-beam{position:absolute;top:var(--track-y);left:16.66%;width:14px;height:14px;margin:-6px 0 0 -7px;border-radius:50%;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s,left .12s linear;background:radial-gradient(circle,var(--seg) 0%,var(--seg-soft) 45%,transparent 72%)} /* taste-skill-ignore */
+.phase-line.in .phase-beam{opacity:1}
 .phase{position:relative;z-index:2;text-align:center;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .phase-line.in .phase{opacity:1;transform:none}
-.phase-line.in .phase:nth-child(1){transition-delay:.15s}
-.phase-line.in .phase:nth-child(2){transition-delay:.6s}
-.phase-line.in .phase:nth-child(3){transition-delay:1.05s}
-.phase .pdot{width:40px;height:40px;border-radius:50%;margin:0 auto 14px;background:var(--surface);border:2px solid var(--seg);display:flex;align-items:center;justify-content:center;color:var(--seg);font-family:var(--font-display);font-weight:700;font-size:14px;outline:5px solid var(--bg)}
-.phase h4{font-size:16px;font-weight:700;color:var(--ink)}
+.phase-line.in .phase:nth-child(3){transition-delay:.12s}
+.phase-line.in .phase:nth-child(4){transition-delay:.24s}
+.phase-line.in .phase:nth-child(5){transition-delay:.36s}
+.phase .pdot{width:40px;height:40px;border-radius:50%;margin:0 auto 14px;background:var(--surface);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:14px;outline:5px solid var(--bg);position:relative;transition:border-color .5s,color .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.phase .pdot::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--seg);opacity:0;transform:scale(.7);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.phase.lit .pdot{border-color:var(--seg);color:var(--seg);transform:scale(1.06)}
+.phase.lit .pdot::after{opacity:.55;transform:scale(1)}
+.phase h4{font-size:16px;font-weight:700;color:var(--ink);transition:color .5s}
 .phase .pdesc{font-size:12.5px;color:var(--body);line-height:1.65;margin-top:6px;max-width:30ch;margin-left:auto;margin-right:auto}
 
 /* ===== 章节感知：进度条 / scrollspy / 侧边圆点 / 幽灵编号 ===== */
@@ -452,8 +456,8 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
   .scene-shot{grid-template-columns:1fr}
   .scene-shot img{max-height:230px;object-fit:contain;object-position:top left;background:var(--bg)}
   .phase-line{grid-template-columns:1fr;gap:22px}
-  .phase-line::before,.phase-line::after{display:none}
-  .phase{display:flex;align-items:center;gap:14px;text-align:left}
+  .phase-track,.phase-track-fill,.phase-beam{display:none}
+  .phase{display:flex;align-items:center;gap:14px;text-align:left;opacity:1;transform:none}
   .phase .pdot{margin:0;flex:none}
   .phase .pdesc{margin:0;max-width:none}
   .tl-item{grid-template-columns:96px 1fr;gap:14px;padding:18px 14px 18px 42px}
@@ -611,6 +615,8 @@ details.evidence .ev-inner{padding-top:16px;font-size:13px;color:var(--body);lin
 
       <div class="block-label"><span class="cdot"></span>阶段推进 · 从底座到场景的三级跃迁</div>
       <div class="phase-line">
+        <div class="phase-track"><span class="phase-track-fill"></span></div>
+        <span class="phase-beam" aria-hidden="true"></span>
         <div class="phase"><div class="pdot">01&nbsp;</div><h4>搭底座</h4><p class="pdesc">三端一体 AI 基础能力：通用助手 · 双模式工作台 · 知识库与生态广场</p></div>
         <div class="phase"><div class="pdot">02&nbsp;</div><h4>通场景</h4><p class="pdesc">Agent 下沉垂直业务：法商财税 · 销售管理 · 人力资源，嵌入 IM 日常工作流</p></div>
         <div class="phase"><div class="pdot">03&nbsp;</div><h4>可规模</h4><p class="pdesc">评测体系 + 模板社区 + 企业治理，把单点能力沉淀为可复用的组织资产</p></div>
@@ -1074,14 +1080,51 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 
 // ===== 百融：平台底座 / 阶段时间轴 滚动进入点亮 =====
 (function(){
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!('IntersectionObserver' in window)){
     document.querySelectorAll('.foundation,.phase-line').forEach(function(el){el.classList.add('in')});
+    document.querySelectorAll('.phase').forEach(function(p){p.classList.add('lit')});
     return;
   }
   var io2=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}
   })},{threshold:.2});
   document.querySelectorAll('.foundation,.phase-line').forEach(function(el){io2.observe(el)});
+
+  // 光点沿线滑行：滚动进度驱动，经过哪个节点就点亮哪个（Active Theory 式克制光泽）
+  var line=document.querySelector('.phase-line');
+  if(!line||!fine||reduce) {
+    if(line)document.querySelectorAll('.phase').forEach(function(p){p.classList.add('lit')});
+    return;
+  }
+  var beam=line.querySelector('.phase-beam');
+  var fill=line.querySelector('.phase-track-fill');
+  var phases=[...line.querySelectorAll('.phase')];
+  var dots=phases.map(function(p){return p.querySelector('.pdot')});
+  var track=line.querySelector('.phase-track');
+  var ticking=false;
+  function render(){
+    ticking=false;
+    var tr=track.getBoundingClientRect();
+    // 轨道从视口 78% 滑到 32% 期间，光点从 0% 走完到 100%（全程轨道可见）
+    var startY=innerHeight*0.78;
+    var endY=innerHeight*0.32;
+    var prog=(startY-tr.top)/(startY-endY);
+    prog=Math.max(0,Math.min(1,prog));
+    var pct=prog*100;
+    beam.style.left=(16.66+prog*(83.34-16.66))+'%';
+    fill.style.width=pct+'%';
+    // 节点中心在轨道上的百分比：3 个节点位于 16.66% / 50% / 83.34%
+    var centers=[16.66,50,83.34];
+    dots.forEach(function(d,i){
+      phases[i].classList.toggle('lit',pct>=centers[i]-5);
+    });
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  render();
 })();
 
 // ===== 数字 count up =====
